@@ -1,1 +1,98 @@
-{}
+{
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        208,
+        16
+      ],
+      "id": "db036e56-43e1-4ca9-b89c-80886e3d1412",
+      "webhookId": "5aaaf226-7aef-45ce-bf75-71d52c89daef",
+      "credentials": {
+        "telegramApi": {
+          "id": "283KVnXZJhZ7lMb8",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://automation-project-chi.vercel.app/api/weather",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"latitude\": {{$json.message.location.latitude}},\n  \"longitude\": {{$json.message.location.longitude}}\n}",
+        "options": {}
+      },
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        432,
+        16
+      ],
+      "id": "80cdf75c-3c75-4097-b7ed-f60d7bd6a6ea"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [
+        656,
+        16
+      ],
+      "id": "eee9a944-2266-4ffd-8b60-6db72c8bf803",
+      "webhookId": "6f2d13ef-e35b-4b33-a2b6-e8b4732bad66",
+      "credentials": {
+        "telegramApi": {
+          "id": "283KVnXZJhZ7lMb8",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a01c212f12b53446599d89d28d59dbb05bea8f09cfeef8bd2b3f43a8d3b1d53b"
+  }
+}{}
